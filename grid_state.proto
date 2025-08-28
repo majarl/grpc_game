@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "eu.sos.hack.grpc";
+option java_outer_classname = "GridState";
+option objc_class_prefix = "GRST";
+
+package gridstate;
+
+
+// Basic GridState info definition.
+service GridInfo {
+    // Sends info
+    rpc Info (InfoRequest) returns (InfoReply) {}
+
+    // Init a grid game
+    rpc InitGame (InitRequest) returns (InitReply) {}
+
+    // Make a move
+    rpc MakeMove (Move) returns (MoveReply) {}
+}
+
+// Request for getting message about info.
+message InfoRequest {
+    string client_name = 1;
+}
+
+// Message containing info from server.
+message InfoReply {
+    string info_message = 1;
+}
+
+// Message for init a game:
+message InitRequest {
+    string client_name = 1;
+    string game_name = 2;
+}
+
+// Message for getting init result for a game:
+message InitReply {
+    string game_name = 1;
+    repeated int32 game_state = 2;
+}
+
+// Message for making a move:
+message Move {
+    int32 x_coord = 1;
+    int32 y_coord = 2;
+    string in_game = 3;
+}
+
+message MoveReply {
+    Move move = 1;
+    string in_game = 2;
+    repeated int32 game_state = 3;
+}
